@@ -40,7 +40,7 @@ NumericVector sde_cpp_t(double z,double sig,double X0,double t_fin,double t0,dou
   
   if(lastStepSize != 0){
     phi = {rnorm(1)};                       // generate 1 standard normal distributed random value
-    double temp = exp(-eta*h)*X[X.length()-1] + z*(1-exp(-eta*h)) + phi[0]*sig*sqrt((1-exp(-2.0*eta*h))/(2.0*eta));
+    double temp = exp(-eta*lastStepSize)*X[X.length()-1] + z*(1-exp(-eta*lastStepSize)) + phi[0]*sig*sqrt((1-exp(-2.0*eta*lastStepSize))/(2.0*eta));
     X.push_back(temp);
     return X[Range(1, N+1)];
   }
